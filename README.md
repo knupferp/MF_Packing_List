@@ -39,3 +39,7 @@ The one-page check needs LibreOffice and `pdfinfo` (Poppler). On macOS:
 `brew install --cask libreoffice && brew install poppler`.
 Without them, that test is skipped. Word may lay out the page slightly
 differently from LibreOffice, so check the page in Word before printing.
+
+GitHub Actions runs all tests, including the one-page check, on every push
+and pull request (`.github/workflows/checklist.yml`). Each run also keeps the
+rendered PDF as a download (`checklist-pdf`) so you can look at the page.
