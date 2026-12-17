@@ -5,7 +5,7 @@ This is the master of all master files for the MF packing list.
 
 ## Contents
 
-- `MFXIX Checkliste v2023.docx`: the packing list. It is one landscape A4 page in three columns:
+- `MFXIX Checkliste v2026.docx`: the packing list. It is one landscape A4 page in three columns:
   - packing list: Packtaschen, Bekleidung, Papiere, Pflege + Apotheke, Fahrradausstattung, Sonstiges, Camping
   - Fahrradurlaub-Inspektion: what to check on the bike before the tour
   - Spielregeln für die Männerfahrt: riding rules, Eigene Gefahr (participation at your own risk) and Respekt (code of conduct)

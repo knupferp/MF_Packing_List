@@ -1,4 +1,4 @@
-"""Checks for the MF packing list (MFXIX Checkliste v2023.docx).
+"""Checks for the MF packing list (MFXIX Checkliste v2026.docx).
 
 Run from the repository root:
 
@@ -19,7 +19,7 @@ import zipfile
 from xml.dom import minidom
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DOCX = os.path.join(ROOT, "MFXIX Checkliste v2023.docx")
+DOCX = os.path.join(ROOT, "MFXIX Checkliste v2026.docx")
 
 SOFFICE_CANDIDATES = [
     "soffice",
@@ -62,7 +62,7 @@ class TestDocumentStructure(unittest.TestCase):
 
     def test_main_sections_present(self):
         for heading in [
-            "Checkliste für den Fahrradurlaub",
+            "Checkliste für den Fahrradurlaub v2026",
             "Wasserdichte Packtaschen",
             "Bekleidung:",
             "Orientierung + Papiere:",
