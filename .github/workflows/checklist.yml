@@ -1,0 +1,43 @@
+name: Check checklist
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      # LibreOffice renders the page; pdfinfo counts the pages.
+      # Liberation Sans has the same metrics as Arial (the font the list uses),
+      # Carlito the same as Calibri, so line breaks match Word closely.
+      - name: Install LibreOffice, Poppler and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libreoffice-writer poppler-utils fonts-liberation fonts-crosextra-carlito
+
+      # Without these tools the one-page test would be skipped, not failed.
+      - name: Make sure the one-page check can run
+        run: command -v soffice && command -v pdfinfo
+
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Render PDF for review
+        if: always()
+        run: soffice --headless --convert-to pdf --outdir out "MFXIX Checkliste v2026.docx"
+
+      - name: Upload PDF
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: checklist-pdf
+          path: out/*.pdf
